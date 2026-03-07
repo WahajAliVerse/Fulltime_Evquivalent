@@ -1,0 +1,114 @@
+# ===========================================
+# AI Employee - Git Ignore File
+# ===========================================
+
+# Environment Variables (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Credentials & Tokens
+credentials/
+*.json
+!package.json
+token.json
+gmail_token.json
+whatsapp_session/
+linkedin_session/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+Logs/*.log
+logs/
+*.log
+audit.log
+
+# Task State Files
+.tasks/
+*.task.json
+.orchestrator_state.json
+.processed_cache.json
+.file_hashes.json
+.orchestrator_state.json
+
+# Degraded Services State
+.degraded_services.json
+.degradation_state.json
+
+# Audit Logs (optional - uncomment if you don't want to commit logs)
+# Logs/Audit/
+# audit_*.json
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.backup
+*.old
+*~

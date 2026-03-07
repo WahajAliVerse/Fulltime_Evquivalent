@@ -1,0 +1,46 @@
+# Python dependencies for AI Employee - Gold Tier
+# Install with: pip install -r requirements.txt
+
+# ===========================================
+# Core Dependencies (Bronze Tier)
+# ===========================================
+watchdog>=4.0.0                   # File system monitoring
+
+# ===========================================
+# Gmail Integration (Silver Tier)
+# ===========================================
+google-api-python-client>=2.0.0   # Gmail API
+google-auth-httplib2>=0.1.0       # Gmail authentication
+google-auth-oauthlib>=1.0.0       # Gmail OAuth
+
+# ===========================================
+# WhatsApp & LinkedIn Automation (Silver Tier)
+# ===========================================
+playwright>=1.40.0                # Browser automation
+
+# ===========================================
+# MCP Server (Silver Tier)
+# ===========================================
+mcp>=1.0.0                        # Model Context Protocol
+
+# ===========================================
+# Odoo Integration (Gold Tier)
+# ===========================================
+requests>=2.31.0                  # HTTP library for Odoo JSON-RPC
+
+# ===========================================
+# Facebook/Instagram Integration (Gold Tier)
+# ===========================================
+# Uses requests (above)
+
+# ===========================================
+# Twitter/X Integration (Gold Tier)
+# ===========================================
+requests-oauthlib>=1.3.1          # OAuth for Twitter API
+
+# ===========================================
+# Optional Dependencies
+# ===========================================
+# pytest>=7.0.0                   # Testing
+# black>=23.0.0                   # Code formatting
+# flake8>=6.0.0                   # Linting
