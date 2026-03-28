@@ -176,8 +176,12 @@
       "bases:Create new base": false
     }
   },
-  "active": "c43b15ac4dcfbb41",
+  "active": "e5c4162499d77cd1",
   "lastOpenFiles": [
+    "AI_Employee_Vault/Needs_Action/EMAIL_20260328_002526_Unknown_Error_decoding.meta.json",
+    "AI_Employee_Vault/Needs_Action/EMAIL_20260328_002526_Unknown_Error_decoding.md",
+    "AI_Employee_Vault/Needs_Action/EMAIL_20260328_001118_Unknown_Error_decoding.meta.json",
+    "AI_Employee_Vault/Needs_Action/EMAIL_20260328_001118_Unknown_Error_decoding.md",
     "AI_Employee_Vault/odoo/ODOO_SETUP_GUIDE.md",
     "2026-03-03.md",
     "QWEN.md"

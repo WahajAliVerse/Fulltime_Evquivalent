@@ -43,9 +43,10 @@ except ImportError as e:
 
 class GmailWatcher(BaseWatcher):
     """Watcher for monitoring Gmail for new important emails"""
-    
-    # Gmail API scopes
-    SCOPES = ['https://www.googleapis.com/auth/gmail_readonly']
+
+    # Gmail API scopes - Using gmail.modify which includes read, send, modify
+    # This matches the scope used in test_gmail_auth_final.py
+    SCOPES = ['https://www.googleapis.com/auth/gmail.modify']
     
     def __init__(self, vault_path: str, credentials_path: str = None, 
                  token_path: str = None, check_interval: int = 120):
@@ -167,20 +168,48 @@ class GmailWatcher(BaseWatcher):
     def _decode_message(self, message: dict) -> dict:
         """
         Decode a Gmail message.
-        
+
         Args:
             message: Gmail message dict
-            
+
         Returns:
             Dict with from, to, subject, date, body
         """
         try:
-            raw_message = base64.urlsafe_b64decode(message['raw'])
-            msg_bytes = message_from_bytes(raw_message)
-            
+            # Check if message has required fields
+            if 'payload' not in message:
+                # Try to get metadata from snippet
+                return {
+                    'id': message['id'],
+                    'threadId': message.get('threadId', ''),
+                    'from': 'Unknown',
+                    'to': '',
+                    'subject': 'Unknown',
+                    'date': '',
+                    'body': message.get('snippet', 'No content available'),
+                    'snippet': message.get('snippet', '')
+                }
+
+            # Try to get raw message if available
+            if 'raw' in message:
+                raw_message = base64.urlsafe_b64decode(message['raw'])
+                msg_bytes = message_from_bytes(raw_message)
+            else:
+                # Fallback to using snippet
+                return {
+                    'id': message['id'],
+                    'threadId': message.get('threadId', ''),
+                    'from': 'Unknown',
+                    'to': '',
+                    'subject': 'Unknown',
+                    'date': '',
+                    'body': message.get('snippet', 'No content available'),
+                    'snippet': message.get('snippet', '')
+                }
+
             # Extract headers
             headers = {h['name']: h['value'] for h in message['payload']['headers']}
-            
+
             # Extract body
             body = ''
             if 'parts' in message['payload']:
@@ -190,11 +219,11 @@ class GmailWatcher(BaseWatcher):
                             body_data = base64.urlsafe_b64decode(part['body']['data'])
                             body = body_data.decode('utf-8', errors='replace')
                             break
-            
+
             if not body and message['payload']['body'].get('data'):
                 body_data = base64.urlsafe_b64decode(message['payload']['body']['data'])
                 body = body_data.decode('utf-8', errors='replace')
-            
+
             return {
                 'id': message['id'],
                 'threadId': message['threadId'],
@@ -205,7 +234,7 @@ class GmailWatcher(BaseWatcher):
                 'body': body,
                 'snippet': message.get('snippet', '')
             }
-            
+
         except Exception as e:
             self.logger.error(f'Error decoding message: {e}')
             return {
